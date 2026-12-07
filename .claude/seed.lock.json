@@ -1,7 +1,7 @@
 {
   "source": "evansmith1377/claude-seed",
-  "commit": "77860563a8161cc6163eac5a07046c5c4eb8a741",
-  "seededAt": "2026-10-30",
+  "commit": "fd719b8e99620dc51f1ac7be3820fcd1999b26db",
+  "seededAt": "2026-12-07",
   "capabilities": {
     "permissions-baseline": {
       "members": null,
@@ -15,8 +15,9 @@
         "settings.json formatted with Prettier, which format-check covers; .claude/seed.lock.json added to .prettierignore"
       ],
       "files": {
-        ".claude/settings.json#permissions": "sha256:a1d14b1c65cc26fafae7d4d6ecc5e1167c7ded75667bd46f68756b4c84e19cfc",
-        ".claude/README.md": "sha256:ae6ccc1abb7e9c8181e787f781bbdb17e473d0bd4903cff3c8e42a1513d3216f"
+        ".claude/settings.json#permissions": "sha256:3611057f28cb4c64e9b8bcee637b4f79c589aefe7a7942da3037d69a7727e841",
+        ".claude/README.md": "sha256:4af7b5de9570c644f1cc9d7d34f761446868fe6e61141daa5ac4477679bdb975",
+        ".claude/settings.json#autoCompactWindow": "sha256:ad1e2e29fe1631ddf7bedaadffe63c4efd61e6909a1ed0648e7b9645bd27dab5"
       }
     },
     "guard-secrets": {
@@ -25,9 +26,9 @@
       "placeholders": {},
       "adaptations": [],
       "files": {
-        ".claude/hooks/guard-secrets.sh": "sha256:9a525b5bc2ddeb823b9255ebd26a62cf997ef5900da00ae026407e75fa004233",
+        ".claude/hooks/guard-secrets.sh": "sha256:e04548c2127496bf00a05929bc2dcd5cf97167fbcba67d1abc83c7748c3d114e",
         ".claude/settings.json#hooks.PreToolUse:.claude/hooks/guard-secrets.sh": "sha256:6d6d4160cccdba5f9e93be0c865ce34f44b212d7c32e39f1d8c4a353d6c12516",
-        ".claude/README.md": "sha256:6e6d030ad9408f7ed5a7a63cffb17bc827c5103a0456d03f86da52e5fa5f191a"
+        ".claude/README.md": "sha256:a4c6adf5c6091576bf147bc7f74153aab3477caf29f88b3c5ad8cb958c836171"
       }
     },
     "claude-md-house-style": {
@@ -48,12 +49,15 @@
         "workflow-conventions"
       ],
       "variant": null,
-      "placeholders": {},
+      "placeholders": {
+        "CHECK_COMMAND": "npm run all"
+      },
       "adaptations": [
-        "workflow-conventions: runner-pinning bullet dropped (dist/ is built and committed locally, CI only verifies it) and the ruleset bullet dropped (ruleset not installed)"
+        "workflow-conventions: runner-pinning bullet dropped (dist/ is built and committed locally, CI only verifies it) and the ruleset bullet dropped (ruleset not installed)",
+        "test.yml: build job (npm run all) gated on RUN_HEAVY_CI with a workflow_dispatch trigger; the artifact and test jobs (seconds each) and release.yml/tag-release.yml stay ungated"
       ],
       "files": {
-        "CLAUDE.md": "sha256:4dd4bd46f5a3385f5118cbc9d15704bd8ba9a585a2bef49d71538fd7f25e9df2"
+        "CLAUDE.md": "sha256:e41f979ecce05c936e5e0138564acea89905b617a68cfa91cd9bee1cd7f88c4d"
       }
     }
   },
